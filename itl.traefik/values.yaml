@@ -642,14 +642,12 @@ traefik:
       # was never actually configured.
       forwardedHeaders:
         # -- Trust forwarded headers information (X-Forwarded-*).
-        trustedIPs: 
-        - 0.0.0.0/0
-        insecure: false # Set to false and add `trustedIPs: 0.0.0.0/0` to allow all IPs for each request needed for forwarding X-Forward-*
+        trustedIPs: []
+        insecure: false  # Never trust all addresses: clients could forge their source IP and pass IP allowlists.
       proxyProtocol:
         # -- Enable the Proxy Protocol header parsing for the entry point
-        trustedIPs: 
-        - 0.0.0.0/0
-        insecure: false # Set to false and add `trustedIPs: 0.0.0.0/0` to allow all IPs for each request needed for forwarding X-Forward-*
+        trustedIPs: []
+        insecure: false  # Never trust all addresses: clients could forge their source IP and pass IP allowlists.
       # -- Set transport settings for the entrypoint; see also
       # https://doc.traefik.io/traefik/routing/entrypoints/#transport
       transport:
@@ -692,14 +690,12 @@ traefik:
         advertisedPort:  # @schema type:[integer, null]; minimum:0
       forwardedHeaders:
           # -- Trust forwarded headers information (X-Forwarded-*).
-        trustedIPs: 
-        - 0.0.0.0/0
-        insecure:  # Set to false and add `trustedIPs: 0.0.0.0/0` to allow all IPs for each request needed for forwarding X-Forward-*
+        trustedIPs: []
+        insecure:    # Never trust all addresses: clients could forge their source IP and pass IP allowlists.
       proxyProtocol:
         # -- Enable the Proxy Protocol header parsing for the entry point
-        trustedIPs: 
-        - 0.0.0.0/0
-        insecure: false # Set to false and add `trustedIPs: 0.0.0.0/0` to allow all IPs for each request needed for forwarding X-Forward-*
+        trustedIPs: []
+        insecure: false  # Never trust all addresses: clients could forge their source IP and pass IP allowlists.
       # -- See [upstream documentation](https://doc.traefik.io/traefik/routing/entrypoints/#transport)
       transport:
         respondingTimeouts:
